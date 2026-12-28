@@ -101,7 +101,7 @@ start();story.append(Spacer(1,85));para('DATA ALCOTT SYSTEMS','center');para('Ge
 # 2
 start('Declaration')
 story.append(Spacer(1,0))
-p('I, '+escape(NAME)+', submit this project report for the GenAI and Agentic AI internship task AgentAI-060. The report documents a synthetic-data prototype, the implemented software components, evaluation results obtained from its execution, and the limitations identified during validation. The data are generated for educational and demonstration purposes and do not represent actual retail customers.')
+p('I, '+escape(NAME)+', submit this project report titled <b>Customer Loyalty &amp; Rewards Management System</b> for internship task AgentAI-060. The report documents a synthetic-data prototype, the implemented software components, evaluation results obtained from its execution, and the limitations identified during validation. The data are generated for educational and demonstration purposes and do not represent actual retail customers.')
 p('I understand that I must review the program, reproduce the outputs, follow the internship provider’s academic and disclosure requirements, and sign only if the declaration accurately represents my contribution. No claim is made that this project has been deployed in a commercial environment or that its projected business benefits have been realized.')
 story.append(Spacer(1,24));para('Signature: ______________________________','body');para('Date: ______________________________','body')
 start('Acknowledgement')
