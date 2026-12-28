@@ -18,8 +18,10 @@ assert K['members']==META['member_count']==1000 and META['total_rows']==57705
 import hashlib
 assert hashlib.sha256((BASE/'Customer_Loyalty_Dataset.xlsx').read_bytes()).hexdigest()==META['sha256']
 STUDENT=os.getenv('STUDENT_ID','DAS018394')
-NAME=os.getenv('STUDENT_NAME','Rajarajan P.')
-REPO=os.getenv('DATASET_URL','')
+NAME=os.getenv('STUDENT_NAME','Rajarajan Prabhakaran')
+INTERNSHIP=os.getenv('INTERNSHIP_ID','8576')
+REPO=os.getenv('DATASET_URL','https://github.com/rajarajanprabha-nrg/Customer-Loyalty-Rewards-Management-System/blob/main/Customer_Loyalty_Dataset.xlsx')
+GITHUB=os.getenv('GITHUB_URL','https://github.com/rajarajanprabha-nrg/Customer-Loyalty-Rewards-Management-System')
 DEST=Path(os.getenv('REPORT_PATH',str(BASE/'reports/AgentAI-060_Excel_Project_Report.pdf')))
 DEST.parent.mkdir(exist_ok=True)
 fontdir=Path('/usr/share/fonts/truetype/liberation2')
@@ -29,7 +31,7 @@ for name,f in [('Serif','LiberationSerif-Regular.ttf'),('Serif-Bold','Liberation
 pdfmetrics.registerFontFamily('Serif',normal='Serif',bold='Serif-Bold',italic='Serif-Italic',boldItalic='Serif-Bold')
 INK=colors.HexColor('#223349');BLUE=colors.HexColor('#194a61');GRAY=colors.HexColor('#586574');LIGHT=colors.HexColor('#edf3f5')
 style={
-'body':ParagraphStyle('body',fontName='Serif',fontSize=12,leading=18,spaceAfter=8,alignment=TA_JUSTIFY,textColor=INK),
+'body':ParagraphStyle('body',fontName='Serif',fontSize=12,leading=18,spaceAfter=8,alignment=TA_LEFT,textColor=INK),
 'h1':ParagraphStyle('h1',fontName='Serif-Bold',fontSize=16,leading=21,spaceAfter=13,alignment=TA_CENTER,textColor=BLUE,keepWithNext=True),
 'h2':ParagraphStyle('h2',fontName='Serif-Bold',fontSize=13,leading=18,spaceBefore=6,spaceAfter=6,alignment=TA_CENTER,textColor=BLUE,keepWithNext=True),
 'cap':ParagraphStyle('caption',fontName='Serif-Italic',fontSize=10.5,leading=13,spaceBefore=5,spaceAfter=10,alignment=TA_CENTER,textColor=GRAY),
@@ -85,17 +87,25 @@ def diagram(kind):
         d.add(String(226,12,'Redemption branch: stock + balance + unique request -> FIFO deduction -> voucher',fontName='Serif',fontSize=9,fillColor=GRAY,textAnchor='middle'))
     story.append(d)
 def foot(canvas,doc):
-    canvas.setFont('Serif',10);canvas.setFillColor(GRAY);canvas.drawCentredString(W/2,40,str(doc.page))
+    canvas.saveState()
+    inset=26
+    canvas.setStrokeColor(BLUE)
+    canvas.setLineWidth(0.85)
+    canvas.rect(inset,inset,W-2*inset,H-2*inset,stroke=1,fill=0)
+    canvas.setFont('Serif',10)
+    canvas.setFillColor(GRAY)
+    canvas.drawCentredString(W/2,40,str(doc.page))
+    canvas.restoreState()
 # 1
-start();story.append(Spacer(1,153));para('DATA ALCOTT SYSTEMS','center');para('GenAI &amp; Agentic AI Internship','center');story.append(Spacer(1,22));para('CUSTOMER LOYALTY &amp;<br/>REWARDS MANAGEMENT SYSTEM','cover');para('Project Report  |  AgentAI-060','center');para('Excel-based implementation and evaluation','center');story.append(Spacer(1,30));para('Submitted by','center');para(f'<b>{escape(NAME)}</b>','center');para(f'Student ID: {escape(STUDENT)}','center');para('Vellore Institute of Technology (VIT)','center')
+start();story.append(Spacer(1,85));para('DATA ALCOTT SYSTEMS','center');para('GenAI &amp; Agentic AI Internship','center');story.append(Spacer(1,22));para('CUSTOMER LOYALTY &amp;<br/>REWARDS MANAGEMENT SYSTEM','cover');para('Project Report  |  AgentAI-060','center');para('Excel-based implementation and evaluation','center');story.append(Spacer(1,30));para('Submitted by','center');para(f'<b>{escape(NAME)}</b>','center');para(f'Student ID: {escape(STUDENT)}','center');para(f'Internship ID: {escape(INTERNSHIP)}','center');para('Vellore Institute of Technology (VIT)','center')
 # 2
 start('Declaration')
-story.append(Spacer(1,36))
+story.append(Spacer(1,0))
 p('I, '+escape(NAME)+', submit this project report for the GenAI and Agentic AI internship task AgentAI-060. The report documents a synthetic-data prototype, the implemented software components, evaluation results obtained from its execution, and the limitations identified during validation. The data are generated for educational and demonstration purposes and do not represent actual retail customers.')
 p('I understand that I must review the program, reproduce the outputs, follow the internship provider’s academic and disclosure requirements, and sign only if the declaration accurately represents my contribution. No claim is made that this project has been deployed in a commercial environment or that its projected business benefits have been realized.')
 story.append(Spacer(1,24));para('Signature: ______________________________','body');para('Date: ______________________________','body')
 start('Acknowledgement')
-story.append(Spacer(1,36))
+story.append(Spacer(1,0))
 p('I would like to acknowledge Data Alcott Systems and the Free Internships Online platform for presenting a practical project that connects machine learning, customer analytics, and loyalty program management. I also acknowledge the developers and research communities behind Python, XGBoost, scikit-learn, SHAP, Streamlit, and other open-source libraries used in the implementation.')
 p('The project provided an opportunity to understand how data processing, predictive modeling, business rules, controlled experimentation, and responsible use of generative AI can be combined within a single demonstrable retail solution.')
 # 3
@@ -106,7 +116,7 @@ p(f'On chronological synthetic test snapshots, the churn classifier obtained ROC
 p('<b>Keywords:</b> Loyalty, customer churn, customer lifetime value, RFM, XGBoost, uplift modeling, recommendation systems, generative AI, Streamlit.')
 # 4
 start('Table of Contents')
-toc=[('Title Page', '1'), ('Declaration', '2'), ('Acknowledgement', '3'), ('Abstract', '4'), ('Table of Contents', '5'), ('List of Abbreviations, Figures and Tables', '6'), ('Introduction', '7'), ('Problem Statement', '8'), ('Existing System', '9'), ('Proposed System (Architecture and Flowchart)', '10–11'), ('Objectives', '12'), ('Scope of Work', '13'), ('Literature Survey', '14'), ('Methodology', '15–20'), ('Results and Discussion', '21–36'), ('Conclusion', '37'), ('Future Scope', '38'), ('References', '39'), ('Dataset Link', '40')]
+toc=[('Title Page', '1'), ('Declaration and Acknowledgement', '2–3'), ('Abstract', '4'), ('Table of Contents', '5'), ('List of Abbreviations, Figures and Tables', '6'), ('Introduction', '7'), ('Problem Statement', '8'), ('Existing System', '9'), ('Proposed System (Architecture and Flowchart)', '10–11'), ('Objectives', '12'), ('Scope of Work', '13'), ('Literature Survey', '14'), ('Methodology', '15–20'), ('Results and Discussion', '21–36'), ('Conclusion', '37'), ('Future Scope', '38'), ('References', '39'), ('Dataset Link', '40')]
 table('Report sections',['Section','Page'],toc,[CW-65,65])
 # 5
 start('List of Abbreviations, Figures and Tables')
@@ -323,8 +333,11 @@ p('<b>Excel run:</b> From the extracted Source_Code directory, install the requi
 p('<b>Output workbook:</b> <link href="Source_Code/Customer_Loyalty_Excel_Results.xlsx" color="#194a61">Source_Code/Customer_Loyalty_Excel_Results.xlsx</link>. It is a snapshot of the verified run and is not automatically rewritten by Python.')
 h('Dataset integrity')
 p('SHA-256: <font size="10">'+META['sha256'][:32]+'<br/>'+META['sha256'][32:]+'</font>')
-p('The included generator supports the larger dataset requested in the brief, but its results are not used here. Publish the supplied workbook in the GitHub repository to create a public dataset URL.')
-if REPO:p('<b>Published dataset:</b> <link href="'+escape(REPO)+'" color="#194a61">'+escape(REPO)+'</link>')
+p('The included generator supports the larger dataset requested in the brief, but its results are not used here. The archive contains the exact workbook; the SHA-256 value above permits verification against any downloaded copy.')
+if REPO:
+    p('<b>GitHub repository:</b> <link href="'+escape(GITHUB)+'" color="#194a61">Customer-Loyalty-Rewards-Management-System</link>')
+    p('<b>Published results:</b> <link href="'+escape(GITHUB)+'/blob/main/Customer_Loyalty_Excel_Results.xlsx" color="#194a61">Customer_Loyalty_Excel_Results.xlsx (open on GitHub)</link>')
+    p('<b>Dataset link (GitHub):</b> <link href="'+escape(REPO)+'" color="#194a61">Customer_Loyalty_Dataset.xlsx (open on GitHub)</link>')
 else:p('<b>Public GitHub dataset URL:</b> Pending publication by the student. The archive contains the complete Excel workbook.')
 doc=SimpleDocTemplate(str(DEST),pagesize=A4,rightMargin=72,leftMargin=72,topMargin=72,bottomMargin=72,title='Customer Loyalty & Rewards Management System - AgentAI-060',author=NAME,allowSplitting=True)
 doc.build(story,onFirstPage=foot,onLaterPages=foot)
